@@ -66,7 +66,10 @@
   "devDependencies": {
     "@eslint/js": "^9.9.0",
     "@tailwindcss/typography": "^0.5.15",
+<<<<<<< HEAD
     "@types/axios": "^0.9.36",
+=======
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
     "@types/node": "^22.5.5",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",

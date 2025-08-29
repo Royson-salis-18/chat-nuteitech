@@ -1,6 +1,9 @@
 
 import { useChatState } from "./useChatState";
+<<<<<<< HEAD
 import { useOpenAIApiKey } from "./useOpenAIApiKey";
+=======
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
 import { useSendChatMessage } from "./useSendChatMessage";
 
 export function useChat() {
@@ -23,7 +26,10 @@ export function useChat() {
     setSensorData,
   } = useChatState();
 
+<<<<<<< HEAD
   const { openAIApiKey, saveApiKey, clearApiKey } = useOpenAIApiKey();
+=======
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
   const { handleSendMessage } = useSendChatMessage();
 
   const handleSendMessageWrapper = (e: React.FormEvent) =>
@@ -33,7 +39,10 @@ export function useChat() {
         inputMessage,
         selectedImage,
         sensorData,
+<<<<<<< HEAD
         openAIApiKey,
+=======
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
         setMessages,
         setInputMessage,
         setIsTyping,
@@ -59,8 +68,11 @@ export function useChat() {
     sensorData,
     setSensorData,
     handleSendMessage: handleSendMessageWrapper,
+<<<<<<< HEAD
     openAIApiKey,
     saveApiKey,
     clearApiKey,
+=======
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
   };
 }

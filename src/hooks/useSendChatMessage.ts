@@ -1,18 +1,26 @@
 
 import { Message, SensorData } from "@/types/chat";
+<<<<<<< HEAD
 import { sendOpenAIMessage } from "@/utils/openaiChat";
 import { sendSupabaseMessage } from "@/utils/supabaseChat";
 import { sendPerplexityMessage } from "@/utils/perplexityChat";
 import { sendDeepSeekMessage } from "@/utils/deepseekChat";
 import { useToast } from "@/hooks/use-toast";
 import { useDeepSeekApiKey } from "./useDeepSeekApiKey";
+=======
+import { sendDhenuMessage } from "@/utils/dhenuChat";
+import { useToast } from "@/hooks/use-toast";
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
 
 interface SendChatMessageParams {
   messages: Message[];
   inputMessage: string;
   selectedImage: string | null;
   sensorData: SensorData | null;
+<<<<<<< HEAD
   openAIApiKey: string;
+=======
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
   setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
   setInputMessage: React.Dispatch<React.SetStateAction<string>>;
   setIsTyping: React.Dispatch<React.SetStateAction<boolean>>;
@@ -25,14 +33,20 @@ interface SendChatMessageParams {
 
 export function useSendChatMessage() {
   const { toast } = useToast();
+<<<<<<< HEAD
   const { deepSeekApiKey } = useDeepSeekApiKey();
+=======
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
 
   const handleSendMessage = async ({
     messages,
     inputMessage,
     selectedImage,
     sensorData,
+<<<<<<< HEAD
     openAIApiKey,
+=======
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
     setMessages,
     setInputMessage,
     setIsTyping,
@@ -59,7 +73,11 @@ export function useSendChatMessage() {
         : "Please analyze this crop image";
     }
 
+<<<<<<< HEAD
     const userMessage = {
+=======
+    const userMessage: Message = {
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
       id: Date.now().toString(),
       content: userContent,
       sender: "user" as const,
@@ -85,6 +103,7 @@ export function useSendChatMessage() {
     ]);
 
     try {
+<<<<<<< HEAD
       let aiResponse: Message;
 
       // Prioritize DeepSeek if API key is available
@@ -156,6 +175,23 @@ export function useSendChatMessage() {
           throw new Error(perplexityError.message || "Could not connect to Perplexity API");
         }
       }
+=======
+      console.log("Using Dhenu AI for chat");
+      const { content, isRecommendation } = await sendDhenuMessage({
+        messages,
+        inputMessage,
+        selectedImage,
+        sensorData,
+      });
+
+      const aiResponse: Message = {
+        id: pendingMessageId,
+        content,
+        sender: "assistant" as const,
+        timestamp: new Date(),
+        isRecommendation,
+      };
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
 
       setMessages((prev) => 
         prev.map((msg) => 
@@ -170,6 +206,7 @@ export function useSendChatMessage() {
 
       setMessages((prev) => prev.filter((msg) => msg.id !== pendingMessageId));
 
+<<<<<<< HEAD
       if (
         error.message &&
         error.message.toLowerCase().includes("api key")
@@ -182,6 +219,12 @@ export function useSendChatMessage() {
         title: "Error",
         description:
           error.message || "Failed to get AI response. Please try again.",
+=======
+      setError(error.message || "Failed to get AI response. Please try again.");
+      toast({
+        title: "Error",
+        description: error.message || "Failed to get AI response. Please try again.",
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
         variant: "destructive",
       });
     } finally {

@@ -7,10 +7,16 @@ import { useChat } from "@/hooks/useChat";
 import { faqs } from "@/data/faqs";
 import { ChatTab } from "./chat/components/ChatTab";
 import { FaqTab } from "./chat/components/FaqTab";
+<<<<<<< HEAD
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useDeepSeekApiKey } from "@/hooks/useDeepSeekApiKey";
 import { Loader2 } from "lucide-react";
+=======
+import { Button } from "@/components/ui/button";
+import { useDhenuApiKey } from "@/hooks/useDhenuApiKey";
+import { Loader2, CheckCircle } from "lucide-react";
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
 
 // Add a local formatTime function to fix the build error
 function formatTime(date: Date) {
@@ -31,6 +37,7 @@ export default function Chat() {
     sensorData,
     setSensorData,
     handleSendMessage,
+<<<<<<< HEAD
     openAIApiKey,
     saveApiKey,
     clearApiKey,
@@ -49,10 +56,27 @@ export default function Chat() {
   const apiStatusMessage = error && error.includes("Network error connecting to DeepSeek API") 
     ? "There seems to be a network connectivity issue. This might be due to CORS restrictions, VPN settings, firewall, or other network configurations."
     : "";
+=======
+  } = useChat();
+
+  const {
+    dhenuApiKey,
+    isTestingConnection,
+    testConnection
+  } = useDhenuApiKey();
+
+  const [connectionTested, setConnectionTested] = useState(false);
+
+  const handleTestConnection = async () => {
+    const success = await testConnection();
+    setConnectionTested(true);
+  };
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
 
   return (
     <PageLayout title="Ask NutriTech">
       <div className="max-w-4xl mx-auto">
+<<<<<<< HEAD
         <div className="mb-2 flex gap-2 items-center bg-yellow-50 border border-yellow-100 rounded-lg p-3">
           <span className="font-medium text-yellow-800">OpenAI key:</span>
           {!openAIApiKey ? (
@@ -155,6 +179,31 @@ export default function Chat() {
             </p>
           </div>
         )}
+=======
+        <div className="mb-6 flex gap-2 items-center bg-green-50 border border-green-100 rounded-lg p-4">
+          <CheckCircle className="h-5 w-5 text-green-600" />
+          <span className="font-medium text-green-800">Dhenu AI (Optimized for Indian Agriculture):</span>
+          <span className="text-green-800 font-semibold">Connected</span>
+          <Button
+            onClick={handleTestConnection}
+            disabled={isTestingConnection}
+            variant="outline"
+            size="sm"
+          >
+            {isTestingConnection ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Testing...
+              </>
+            ) : (
+              "Test Connection"
+            )}
+          </Button>
+          {connectionTested && (
+            <span className="text-sm text-green-600">✓ Connection verified</span>
+          )}
+        </div>
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
         
         <Tabs defaultValue="chat">
           <TabsList className="grid w-full grid-cols-2 mb-4">
@@ -162,10 +211,16 @@ export default function Chat() {
             <TabsTrigger value="faq">FAQs</TabsTrigger>
           </TabsList>
           <TabsContent value="chat" className="space-y-4">
+<<<<<<< HEAD
             {/* Show API key error only if both keys are missing */}
             <ChatErrors 
               error={error} 
               missingApiKey={missingApiKey && !deepSeekApiKey} 
+=======
+            <ChatErrors 
+              error={error} 
+              missingApiKey={false} 
+>>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
             />
             <ChatTab
               messages={messages}
