@@ -13,16 +13,12 @@ async function parseRequestJson(req: Request) {
     console.error('💥 Failed to parse request body:', err)
     throw {
       status: 400,
-<<<<<<< HEAD
       error: 'Invalid request format',                                                                                                
-=======
-      error: 'Invalid request format',
->>>>>>> dfcb9e1769ac0b39d415b5944bc8b8800a0e64af
       details: 'Could not parse JSON body'
     }
   }
 }
-
+  
 /**
  * Helper: Validate incoming request and return, or throw on error.
  */
